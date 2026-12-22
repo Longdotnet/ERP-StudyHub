@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "version": 2,
+  "ui": {
+    "palette": "navy",
+    "title": "Học ACC qua quy trình ERP",
+    "subtitle": "Bắt đầu từ chứng từ, hiểu tác động tài chính và luyện cách trình bày đi làm.",
+    "lead": "foundation"
+  },
+  "cases": [
+    {
+      "id": "c31",
+      "module": "Mua hàng & nhập khẩu",
+      "title": "Chi phí vận chuyển nhập khẩu đến muộn",
+      "scenario": "Lô vật tư A trị giá 60 triệu, B trị giá 40 triệu đã nhận kho. Sau khi nhập, hóa đơn vận chuyển 5 triệu đến; kế toán xác nhận toàn bộ là chi phí mua đủ điều kiện và phân bổ theo giá trị hàng. Một phần hàng đã xuất.",
+      "prompt": "Phân bổ ra sao? Nếu đã xuất một phần, Dev phải xác minh điều gì?",
+      "model": "Theo tiêu thức giá trị đã xác nhận, A nhận 3 triệu, B nhận 2 triệu. Em đối chiếu chứng từ mua, chi phí, từng dòng vật tư và trạng thái đã xuất; đề nghị kế toán xác định cách xử lý phần chi phí thuộc hàng còn kho và phần đã xuất theo quy trình tính giá. Không tăng giá trị tồn hiện tại toàn bộ 5 triệu nếu một phần hàng đã xuất.",
+      "evidence": "Hợp đồng, hóa đơn vận chuyển và phiếu nhập.\nTiêu thức phân bổ 60%/40% và các dòng chịu chi phí.\nKho còn lại, hàng đã xuất, kỳ tính giá và báo cáo giá trị sau phân bổ.",
+      "followUp": "Nếu chi phí ghi bằng ngoại tệ hoặc kỳ trước đã khóa, cần xác nhận gì thêm trước khi điều chỉnh?"
+    },
+    {
+      "id": "c32",
+      "module": "Bán hàng & phải thu",
+      "title": "Hóa đơn điện tử thành công nhưng doanh thu không tăng",
+      "scenario": "Người dùng gửi hóa đơn điện tử 75 triệu và nhận trạng thái phát hành thành công. Báo cáo bán hàng có chứng từ 75 triệu, nhưng sổ 511 chưa thấy phát sinh. Hóa đơn đang ở trạng thái chờ hạch toán trên ERP.",
+      "prompt": "Em phân biệt trạng thái pháp lý hóa đơn với trạng thái ghi sổ như thế nào?",
+      "model": "Phát hành hóa đơn điện tử và ghi sổ kế toán là hai trạng thái riêng. Em kiểm tra điều kiện ghi nhận doanh thu, kỳ, chứng từ nguồn, số tham chiếu hóa đơn và trạng thái hạch toán. Nếu cần ghi sổ, xử lý theo quy trình được kế toán xác nhận; không gửi lại hóa đơn chỉ để tạo bút toán hoặc nhập thêm 511 trùng.",
+      "evidence": "Số hóa đơn và trạng thái phát hành.\nTrạng thái chứng từ bán hàng, ngày hạch toán và kỳ báo cáo.\nBút toán liên kết, kiểm tra sổ 511 và 131/111/112 theo giao dịch.",
+      "followUp": "Nếu đã có doanh thu nhưng trạng thái phát hành hóa đơn lỗi, có nên phát sinh lại doanh thu khi gửi lại không?"
+    },
+    {
+      "id": "c33",
+      "module": "Giá thành & giá vốn",
+      "title": "Sản xuất 300 nhưng bán 180",
+      "scenario": "Trong tháng sản xuất hoàn thành 300 sản phẩm, tổng giá thành 90 triệu. Công ty đã bán 180 sản phẩm giá 450.000 đồng/cái, chưa thu tiền. Giả định không có tồn đầu kỳ, sản phẩm đồng nhất và chưa xét thuế, chi phí khác.",
+      "prompt": "Tách giá thành, giá vốn, tồn thành phẩm, doanh thu và lãi gộp của ví dụ.",
+      "model": "Giá thành đơn vị là 300.000 đồng. Giá vốn 180 sản phẩm đã bán là 54 triệu, còn 120 sản phẩm trị giá 36 triệu; doanh thu 81 triệu, lãi gộp 27 triệu. Vì bán chịu, 81 triệu chưa chắc đã vào tiền. Em đối chiếu sản lượng hoàn thành, xuất bán, phương pháp tính giá và công nợ để xác minh báo cáo.",
+      "evidence": "Sản lượng nhập thành phẩm 300 và chi phí tập hợp 90 triệu.\nPhiếu xuất bán 180, tồn 120 và đơn giá vốn đã được duyệt.\nHóa đơn 81 triệu, giá vốn 54 và tình trạng thu tiền.",
+      "followUp": "Nếu có 50 sản phẩm tồn đầu kỳ với giá thành khác nhau, có thể tự lấy 300.000 đồng làm giá vốn mọi lần xuất không?"
+    }
+  ],
+  "foundations": [
+    {
+      "id": "f17",
+      "topic": "Mua hàng & phải trả",
+      "question": "Chi phí mua hàng và phân bổ chi phí nhập khác khác nghĩa vụ thanh toán thế nào?",
+      "answer": "Chi phí mua đủ điều kiện có thể được phân bổ vào giá trị hàng theo tiêu thức đã xác nhận. Công nợ phản ánh nghĩa vụ với nhà cung cấp hoặc bên cung cấp dịch vụ, còn thanh toán là biến động tiền khi thực trả. Dev phải đối chiếu từng nguồn và tránh ghi giá trị hoặc công nợ hai lần.",
+      "tip": "Giá gốc – công nợ – tiền là ba góc nhìn riêng."
+    },
+    {
+      "id": "f18",
+      "topic": "Hóa đơn & ERP",
+      "question": "Hóa đơn điện tử có tự động đồng nghĩa đã có doanh thu trên sổ kế toán không?",
+      "answer": "Không thể kết luận chỉ từ trạng thái hóa đơn điện tử. Cần xác nhận nghiệp vụ đủ điều kiện ghi doanh thu, ngày và kỳ hạch toán, chứng từ liên kết, trạng thái ghi sổ thực tế. Nếu phát hành lại do lỗi kỹ thuật, không ghi doanh thu lần hai.",
+      "tip": "Trạng thái hóa đơn khác trạng thái hạch toán; kiểm tra liên kết."
+    }
+  ]
+}

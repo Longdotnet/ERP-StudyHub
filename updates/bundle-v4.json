@@ -1,0 +1,375 @@
+{
+  "schema": 2,
+  "version": 4,
+  "ui": {
+    "palette": "navy",
+    "title": "ERP Study Hub",
+    "subtitle": "Chọn phân hệ, ôn nền tảng, đối chiếu chứng từ và luyện tình huống ERP.",
+    "lead": "workflow"
+  },
+  "cases": [
+    {
+      "id": "c31",
+      "module": "Mua hàng & nhập khẩu",
+      "title": "Chi phí vận chuyển nhập khẩu đến muộn",
+      "scenario": "Lô vật tư A trị giá 60 triệu, B trị giá 40 triệu đã nhận kho. Sau khi nhập, hóa đơn vận chuyển 5 triệu đến; kế toán xác nhận toàn bộ là chi phí mua đủ điều kiện và phân bổ theo giá trị hàng. Một phần hàng đã xuất.",
+      "prompt": "Phân bổ ra sao? Nếu đã xuất một phần, Dev phải xác minh điều gì?",
+      "model": "Theo tiêu thức giá trị đã xác nhận, A nhận 3 triệu, B nhận 2 triệu. Em đối chiếu chứng từ mua, chi phí, từng dòng vật tư và trạng thái đã xuất; đề nghị kế toán xác định cách xử lý phần chi phí thuộc hàng còn kho và phần đã xuất theo quy trình tính giá. Không tăng giá trị tồn hiện tại toàn bộ 5 triệu nếu một phần hàng đã xuất.",
+      "evidence": "Hợp đồng, hóa đơn vận chuyển và phiếu nhập.\nTiêu thức phân bổ 60%/40% và các dòng chịu chi phí.\nKho còn lại, hàng đã xuất, kỳ tính giá và báo cáo giá trị sau phân bổ.",
+      "followUp": "Nếu chi phí ghi bằng ngoại tệ hoặc kỳ trước đã khóa, cần xác nhận gì thêm trước khi điều chỉnh?",
+      "moduleId": "acc"
+    },
+    {
+      "id": "c32",
+      "module": "Bán hàng & phải thu",
+      "title": "Hóa đơn điện tử thành công nhưng doanh thu không tăng",
+      "scenario": "Người dùng gửi hóa đơn điện tử 75 triệu và nhận trạng thái phát hành thành công. Báo cáo bán hàng có chứng từ 75 triệu, nhưng sổ 511 chưa thấy phát sinh. Hóa đơn đang ở trạng thái chờ hạch toán trên ERP.",
+      "prompt": "Em phân biệt trạng thái pháp lý hóa đơn với trạng thái ghi sổ như thế nào?",
+      "model": "Phát hành hóa đơn điện tử và ghi sổ kế toán là hai trạng thái riêng. Em kiểm tra điều kiện ghi nhận doanh thu, kỳ, chứng từ nguồn, số tham chiếu hóa đơn và trạng thái hạch toán. Nếu cần ghi sổ, xử lý theo quy trình được kế toán xác nhận; không gửi lại hóa đơn chỉ để tạo bút toán hoặc nhập thêm 511 trùng.",
+      "evidence": "Số hóa đơn và trạng thái phát hành.\nTrạng thái chứng từ bán hàng, ngày hạch toán và kỳ báo cáo.\nBút toán liên kết, kiểm tra sổ 511 và 131/111/112 theo giao dịch.",
+      "followUp": "Nếu đã có doanh thu nhưng trạng thái phát hành hóa đơn lỗi, có nên phát sinh lại doanh thu khi gửi lại không?",
+      "moduleId": "acc"
+    },
+    {
+      "id": "c33",
+      "module": "Giá thành & giá vốn",
+      "title": "Sản xuất 300 nhưng bán 180",
+      "scenario": "Trong tháng sản xuất hoàn thành 300 sản phẩm, tổng giá thành 90 triệu. Công ty đã bán 180 sản phẩm giá 450.000 đồng/cái, chưa thu tiền. Giả định không có tồn đầu kỳ, sản phẩm đồng nhất và chưa xét thuế, chi phí khác.",
+      "prompt": "Tách giá thành, giá vốn, tồn thành phẩm, doanh thu và lãi gộp của ví dụ.",
+      "model": "Giá thành đơn vị là 300.000 đồng. Giá vốn 180 sản phẩm đã bán là 54 triệu, còn 120 sản phẩm trị giá 36 triệu; doanh thu 81 triệu, lãi gộp 27 triệu. Vì bán chịu, 81 triệu chưa chắc đã vào tiền. Em đối chiếu sản lượng hoàn thành, xuất bán, phương pháp tính giá và công nợ để xác minh báo cáo.",
+      "evidence": "Sản lượng nhập thành phẩm 300 và chi phí tập hợp 90 triệu.\nPhiếu xuất bán 180, tồn 120 và đơn giá vốn đã được duyệt.\nHóa đơn 81 triệu, giá vốn 54 và tình trạng thu tiền.",
+      "followUp": "Nếu có 50 sản phẩm tồn đầu kỳ với giá thành khác nhau, có thể tự lấy 300.000 đồng làm giá vốn mọi lần xuất không?",
+      "moduleId": "acc"
+    },
+    {
+      "id": "c34",
+      "module": "MMTB · Danh mục",
+      "title": "Hai hồ sơ của cùng một máy",
+      "scenario": "Nhà máy A có mã M-017, nhà máy B có mã M-17; ảnh tem và serial cùng S00172, cả hai đã phát sinh lịch sử bảo trì. Kế hoạch tháng này đang đếm thành hai máy.",
+      "prompt": "Em sẽ kiểm tra và xử lý trùng mã như thế nào mà không mất lịch sử?",
+      "model": "Em không kết luận trùng chỉ dựa tên hoặc mã. Em đối chiếu serial, model, nhà sản xuất, phiếu bàn giao và mã nội bộ theo phạm vi doanh nghiệp; kiểm tra lịch sử di chuyển, công việc và phụ tùng đã phát sinh. Nếu xác nhận một thiết bị, em thống nhất mã chuẩn và cách liên kết lưu lịch sử theo quy trình được duyệt, không xóa hồ sơ đang có nghiệp vụ.",
+      "evidence": "• Tem/serial, phiếu bàn giao, cây danh mục và phạm vi độc nhất.\n• Lịch sử việc bảo trì/phụ tùng.\n• Kế hoạch sau mapping chỉ tính đúng số máy.",
+      "followUp": "Nếu hai máy khác nhau có serial giống do nhà sản xuất khác?\nCó thiết bị chưa có serial?\nKhi mã đã dùng trên chứng từ khóa kỳ?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c35",
+      "module": "MMTB · Sự cố & downtime",
+      "title": "Hai sự cố chồng thời gian",
+      "scenario": "Một máy dừng 09:00–10:30 vì sự cố A; sự cố B cũng báo 09:45–10:15 và được gắn cùng máy. Báo cáo tổng thời gian dừng là 120 phút, trưởng ca nói chỉ dừng 90 phút.",
+      "prompt": "Em xác minh cách cộng downtime và đề xuất báo cáo thế nào?",
+      "model": "Em xác nhận hai mốc dừng/khôi phục và quy tắc downtime theo máy khác với tổng thời lượng sự cố/giờ công. Nếu A/B đều là cùng khoảng máy không khả dụng, hợp các khoảng là 09:00–10:30, tức 90 phút; không cộng chồng 30 phút. Em đối chiếu nhật ký vận hành với phiếu sự cố, kiểm tra trường hợp khoảng đang mở và chốt định nghĩa KPI trước khi sửa.",
+      "evidence": "• Nhật ký chạy/dừng, mã máy, timestamp sự cố.\n• Hợp khoảng 90 phút, so với tổng sự cố 120 phút.\n• Kiểm thử không chồng/chồng, qua nửa đêm và sự cố đang mở.",
+      "followUp": "Nếu hai sự cố thuộc hai máy khác nhau?\nNếu chưa biết giờ máy chạy lại?\nNếu B là lỗi phụ nhưng vẫn muốn thống kê nguyên nhân?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c36",
+      "module": "MMTB · Đồng hồ",
+      "title": "Bộ đếm giảm từ 9.980 xuống 20",
+      "scenario": "ERP có lần đọc đồng hồ giờ chạy 9.980 ngày 8/6 và 20 ngày 9/6. Kỹ thuật viên báo đã thay bộ đếm nhưng chưa có biên bản; màn hình hiện âm 9.960 giờ và sinh nhầm kế hoạch bảo trì.",
+      "prompt": "Trước khi sửa số âm, em cần hỏi gì và xử lý dữ liệu ra sao?",
+      "model": "Em xác minh đồng hồ vật lý, đơn vị đo, mốc thay/đặt lại, giá trị trước/sau và phạm vi bộ đếm. Nếu thiết bị quay vòng đúng ngưỡng 10.000 giờ thì tăng 40 giờ; nếu thay hoặc reset, không tự áp dụng phép quay vòng. Em cần quy tắc tích lũy có lịch sử và xác nhận của bộ phận phụ trách, đánh dấu bản ghi cần đối soát nếu chưa đủ chứng từ.",
+      "evidence": "• Lịch sử số đo, tem/ID đồng hồ, biên bản thay/đặt lại.\n• Kiểm tra đơn vị và timestamp.\n• Nếu vòng 10.000: (10.000−9.980)+20=40; đánh giá lịch bảo trì phát sinh.",
+      "followUp": "Nếu số 20 nhập nhầm thay cho 10.020?\nNếu đồng hồ mới không bắt đầu bằng 0?\nNếu dữ liệu đến muộn hơn nhưng có thời điểm đo cũ?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c37",
+      "module": "MMTB · Bảo trì định kỳ",
+      "title": "Đến hạn sau 500 giờ hay sau 30 ngày?",
+      "scenario": "Quy định giả lập của một máy là làm bảo trì sau 500 giờ chạy hoặc 30 ngày kể từ lần hoàn tất, điều kiện nào đến trước. Lần cuối hoàn tất 01/6 tại 1.200 giờ; 20/6 số đo là 1.720 giờ. ERP hẹn 01/7 và không cảnh báo.",
+      "prompt": "Em giải thích vì sao lịch cần được xem lại và cần xác nhận gì?",
+      "model": "Theo quy tắc giả định này, tại lần đọc 20/6 máy đã chạy thêm 520 giờ và vượt ngưỡng 500 giờ; mốc 30 ngày không phải mốc quyết định khi giờ chạy đến trước. Em kiểm tra đồng hồ chuẩn, quy tắc OR/AND, thời điểm hoàn tất bảo trì và kế hoạch được phê duyệt. Sau khi thống nhất nghiệp vụ, em sửa logic hoặc cấu hình, kiểm thử hai điều kiện đến hạn, nhắc quá hạn và các lần bảo trì dời/hủy.",
+      "evidence": "• Quy trình có phê duyệt, 1.720−1.200=520 giờ, mốc ngày.\n• Chứng từ hoàn tất lần trước, trạng thái lịch.\n• Dữ liệu test chạm ngưỡng từng loại.",
+      "followUp": "Nếu lịch bảo trì lấy từ ngày dự kiến thay vì hoàn tất?\nNếu chỉ theo lịch tháng?\nNếu số đo bị nhập lùi ngày?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c38",
+      "module": "MMTB · Lệnh công việc",
+      "title": "Lệnh đóng mà máy chưa bàn giao",
+      "scenario": "Work order WO-45 hiện 'Hoàn tất' lúc 10:45 vì kỹ thuật viên nhập đã xử lý. Người vận hành lại chưa xác nhận bàn giao và nhật ký máy đang dừng; phần mềm đã bỏ cảnh báo và tạo lịch định kỳ mới.",
+      "prompt": "Em xác định tiêu chí đóng lệnh và không báo sai trạng thái máy thế nào?",
+      "model": "Em phân biệt hoàn tất phần việc kỹ thuật, nghiệm thu/bàn giao và thiết bị trở lại khả dụng, bởi mỗi mốc có mục đích khác nhau. Em kiểm tra quy trình khách hàng, quyền đổi trạng thái, người xác nhận và điều kiện đóng lệnh; không tự suy ra máy chạy khi kỹ thuật viên nói xong. Em đề xuất trạng thái và kiểm soát đúng nghiệp vụ được duyệt, kiểm thử đóng sớm, từ chối nghiệm thu và mở lại có lịch sử.",
+      "evidence": "• Timeline trạng thái, log người dùng.\n• Biên bản nghiệm thu/bàn giao, nhật ký khả dụng.\n• Quy tắc sinh kế hoạch kế tiếp.",
+      "followUp": "Nếu quản lý có quyền duyệt thay?\nNếu kỹ thuật viên nhập hoàn tất nhầm?\nNếu WO hoàn tất đúng nhưng máy tiếp tục dừng do nguyên nhân khác?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c39",
+      "module": "MMTB · Phụ tùng",
+      "title": "Xuất 4, dùng 3, hệ thống trừ 7",
+      "scenario": "Kho xuất 4 vòng bi cho WO-58. Kỹ thuật viên xác nhận thực dùng 3 và trả lại 1; ERP tự trừ thêm 3 khi hoàn tất lệnh, cùng lúc đã có phiếu xuất thực tế.",
+      "prompt": "Em kiểm tra có bị ghi trùng phụ tùng và chi phí thế nào?",
+      "model": "Em đối chiếu chính xác mã phụ tùng, kho, số lượng đã xuất/trả, WO và quy tắc tự động cấp phát (backflush). Nếu 4 đã xuất và 1 đã trả thì tiêu hao thực là 3; bút toán/trừ kho tự động thêm 3 có nguy cơ trùng. Em xác nhận một cơ chế ghi nhận chính, xử lý ghi trùng theo chứng từ có duyệt và kiểm thử tồn kho, chi phí WO và lịch sử.",
+      "evidence": "• Phiếu xuất 4, phiếu trả 1, sự kiện hoàn tất tự sinh 3.\n• 4−1=3 sử dụng thực.\n• Kiểm tra tồn kho, chi phí và khóa chống lặp.",
+      "followUp": "Nếu vật tư trả lại không đủ điều kiện nhập kho?\nNếu 3 tự trừ là cho công việc khác?\nNếu gửi lại sự kiện hoàn tất hai lần?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c40",
+      "module": "MMTB · Mua sắm liên kết",
+      "title": "Đã mua phụ tùng nhưng lệnh vẫn chờ",
+      "scenario": "WO-71 yêu cầu 2 cảm biến, ERP kho báo thiếu. Bộ phận mua tạo PO 5 chiếc gộp nhu cầu nhiều lệnh, NCC đã giao 3 chiếc vào kho; WO vẫn đứng chờ vật tư và không rõ 3 chiếc phân bổ cho lệnh nào.",
+      "prompt": "Em làm sao xác minh luồng WO → nhu cầu → PO → nhận hàng → cấp phát?",
+      "model": "Em truy chứng từ liên kết theo mã yêu cầu, mã vật tư, kho, số lượng và trạng thái nhận hàng. PO 5 đã nhận 3 không có nghĩa WO-71 đã được cấp đủ 2; cần xem phân bổ/giữ vật tư và phiếu xuất cho từng lệnh. Em xác nhận quy tắc cập nhật trạng thái, đối chiếu lượng còn mua và lượng còn cấp, tránh đặt trùng hoặc chuyển lệnh sang sẵn sàng sai.",
+      "evidence": "• Nhu cầu 2, PO 5, nhập 3, danh sách nhu cầu gộp và giữ hàng.\n• Đối chiếu 2 còn nhận theo PO nếu không có hủy/điều chỉnh.\n• Phiếu xuất WO.",
+      "followUp": "Nếu hàng nhận đúng mã nhưng sai phiên bản?\nNếu vật tư được cấp cho WO khẩn khác?\nNếu PO dời ngày hoặc hủy 2 chiếc?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c41",
+      "module": "MMTB · Chi phí",
+      "title": "Chi phí sửa máy thiếu 8 triệu",
+      "scenario": "WO-82 có phụ tùng thực dùng 4 triệu và giờ công nội bộ quy đổi 3 triệu. Một dịch vụ thuê ngoài 8 triệu đã có hóa đơn nhưng đang lưu trên chi phí chung nhà máy, không gắn WO. Báo cáo chi phí thiết bị chỉ hiện 7 triệu.",
+      "prompt": "Em xác minh chênh lệch và xử lý gì để chi phí theo máy đáng tin?",
+      "model": "Em xác định báo cáo đang gồm chi phí thực tế nào và phương pháp phân bổ giờ công/thuê ngoài theo quy định doanh nghiệp. Nếu cả ba khoản thuộc cùng WO và đã đủ điều kiện ghi nhận, tổng dự kiến là 15 triệu; chênh 8 triệu có dấu hiệu thiếu liên kết, chưa chắc thiếu hạch toán sổ cái. Em thống nhất với kế toán cách ghi nhận/điều chỉnh đối tượng chi phí, soát báo cáo WO, máy và sổ cái tránh ghi trùng.",
+      "evidence": "• Phiếu xuất phụ tùng 4, giờ công và đơn giá 3, hóa đơn dịch vụ 8 và đối tượng chịu phí.\n• Đối chiếu 4+3+8=15 triệu.\n• Kiểm tra kỳ hạch toán, chứng từ liên kết và phụ phí nếu có.",
+      "followUp": "Nếu hóa đơn thuê ngoài chưa ghi sổ?\nNếu dịch vụ phục vụ ba máy?\nNếu chi phí được vốn hóa thay vì tính chi phí sửa chữa?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c42",
+      "module": "MMTB · Điều chuyển",
+      "title": "Máy chuyển nhà máy, lịch cũ mất theo dõi",
+      "scenario": "Ngày 15/7 thiết bị E-102 chuyển từ A sang B. Lệnh bảo trì mở từ 10/7 vẫn giao bộ phận A, danh mục hiện B; báo cáo tháng 7 gom toàn bộ lịch sử chi phí cho B. Người dùng báo sai lịch bảo trì và chi phí.",
+      "prompt": "Em xác minh dữ liệu theo thời điểm và trách nhiệm sau điều chuyển thế nào?",
+      "model": "Em kiểm tra biên bản điều chuyển và hiệu lực vị trí, phân quyền, chủ trì các WO đang mở và quy tắc chi phí theo thiết bị hoặc đơn vị ở ngày phát sinh. Em giữ định danh và lịch sử, không gán lại toàn bộ giao dịch quá khứ chỉ vì vị trí hiện tại thay đổi. Em thống nhất cách bàn giao WO mở và lịch kế tiếp với các bộ phận, kiểm thử báo cáo trước/sau 15/7 và quyền truy cập.",
+      "evidence": "• Biên bản hiệu lực 15/7, vị trí lịch sử.\n• WO mở, đơn vị chịu chi phí từng giao dịch và quyền.\n• Test báo cáo trước/sau điều chuyển.",
+      "followUp": "Nếu lệnh bắt đầu ở A nhưng hoàn thành ở B?\nNếu khách muốn báo cáo theo vị trí hiện tại?\nNếu điều chuyển được nhập lùi ngày?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "c43",
+      "module": "MMTB · Sự cố & phê duyệt",
+      "title": "Cảnh báo bất thường đã bị bỏ qua",
+      "scenario": "Người vận hành báo thiết bị có dấu hiệu bất thường, ERP tạo incident cấp cao và trạng thái chờ đánh giá. Sau đó tài khoản nhân viên không có quyền phê duyệt chuyển thiết bị sang 'sẵn sàng' và đóng sự cố; nhật ký ghi không có biên bản xác nhận.",
+      "prompt": "Dev cần kiểm tra và phản hồi thế nào trước khi sửa trạng thái ứng dụng?",
+      "model": "Em coi đây là vấn đề dữ liệu và kiểm soát nghiệp vụ, không chẩn đoán máy hoặc xác nhận thiết bị an toàn. Em kiểm tra nhật ký người thực hiện, vai trò, quy tắc chuyển trạng thái và hồ sơ đánh giá/phê duyệt của bộ phận có trách nhiệm; báo ngay cho quản lý được ủy quyền để họ quyết định xử lý thực địa. Em đề xuất kiểm soát chuyển trạng thái, ghi audit và thử các trường hợp quyền hợp lệ/không hợp lệ, giữ nguyên lịch sử sự cố.",
+      "evidence": "• Mã incident, mức độ theo quy trình khách hàng, audit timestamp và vai trò.\n• Hồ sơ đánh giá/phê duyệt, trạng thái thiết bị.\n• Kiểm thử quyền và audit.",
+      "followUp": "Nếu quyền được cấp nhầm từ trước?\nNếu phê duyệt có bên ngoài ERP?\nNếu người dùng muốn xóa nhật ký do nhập nhầm?",
+      "moduleId": "mmtb"
+    }
+  ],
+  "foundations": [
+    {
+      "id": "f17",
+      "topic": "Mua hàng & phải trả",
+      "question": "Chi phí mua hàng và phân bổ chi phí nhập khác khác nghĩa vụ thanh toán thế nào?",
+      "answer": "Chi phí mua đủ điều kiện có thể được phân bổ vào giá trị hàng theo tiêu thức đã xác nhận. Công nợ phản ánh nghĩa vụ với nhà cung cấp hoặc bên cung cấp dịch vụ, còn thanh toán là biến động tiền khi thực trả. Dev phải đối chiếu từng nguồn và tránh ghi giá trị hoặc công nợ hai lần.",
+      "tip": "Giá gốc – công nợ – tiền là ba góc nhìn riêng.",
+      "moduleId": "acc"
+    },
+    {
+      "id": "f18",
+      "topic": "Hóa đơn & ERP",
+      "question": "Hóa đơn điện tử có tự động đồng nghĩa đã có doanh thu trên sổ kế toán không?",
+      "answer": "Không thể kết luận chỉ từ trạng thái hóa đơn điện tử. Cần xác nhận nghiệp vụ đủ điều kiện ghi doanh thu, ngày và kỳ hạch toán, chứng từ liên kết, trạng thái ghi sổ thực tế. Nếu phát hành lại do lỗi kỹ thuật, không ghi doanh thu lần hai.",
+      "tip": "Trạng thái hóa đơn khác trạng thái hạch toán; kiểm tra liên kết.",
+      "moduleId": "acc"
+    },
+    {
+      "id": "f19",
+      "topic": "MMTB · Nền tảng",
+      "question": "Phân hệ MMTB làm gì? Khác với TSCĐ kế toán thế nào?",
+      "answer": "MMTB theo dõi máy về vị trí, tình trạng hoạt động, giờ chạy, sự cố, lịch bảo trì và lịch sử sửa chữa. TSCĐ kế toán theo dõi giá trị, khấu hao và biến động tài sản; hai phân hệ có thể liên kết nhưng không phải mọi máy quản lý kỹ thuật đều là một TSCĐ độc lập.",
+      "tip": "Máy chạy khỏe không? và máy còn giá trị bao nhiêu? là hai câu hỏi khác nhau.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f20",
+      "topic": "MMTB · Danh mục",
+      "question": "Hồ sơ máy cần dữ liệu gì để quản lý được?",
+      "answer": "Tối thiểu có mã máy duy nhất, nhóm hoặc loại, tên, số serial nếu có, vị trí, đơn vị phụ trách, trạng thái và thông số liên quan. Nếu theo dõi bảo trì, cần liên kết lịch sử, tài liệu, chu kỳ, bộ đếm sử dụng và danh mục phụ tùng phù hợp.",
+      "tip": "Ai, ở đâu, làm gì, tình trạng thế nào?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f21",
+      "topic": "MMTB · Danh mục",
+      "question": "Vì sao quản lý vị trí chức năng và thiết bị riêng biệt?",
+      "answer": "Vị trí chức năng mô tả vị trí hoặc hệ thống trong nhà máy; thiết bị là vật thể cụ thể cần lịch sử riêng. Ví dụ vị trí Dây chuyền 1 → cụm bơm A; thay bơm serial SP01 bằng SP02 thì vị trí không đổi nhưng hồ sơ, lịch sử thiết bị thay đổi và phải lưu thời gian lắp đặt.",
+      "tip": "Cái ghế khác với người ngồi trên ghế.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f22",
+      "topic": "MMTB · Bảo trì",
+      "question": "Bảo trì theo lịch và theo đồng hồ chạy khác nhau thế nào?",
+      "answer": "Theo lịch kích hoạt khi đủ thời gian, ví dụ mỗi 30 ngày. Theo sử dụng dựa trên bộ đếm, ví dụ sau 500 giờ chạy; máy ít chạy có thể chưa tới ngưỡng. Cần ghi bộ đếm đầu/cuối nhất quán, theo dõi bộ đếm reset hoặc thay mới và quy tắc nếu hai tiêu chí cùng áp dụng.",
+      "tip": "Xem ngày hay xem số giờ chạy?",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f23",
+      "topic": "MMTB · Bảo trì",
+      "question": "Bảo trì phòng ngừa khác xử lý khi hỏng ra sao?",
+      "answer": "Phòng ngừa chủ động kiểm tra hoặc thay thế theo kế hoạch để giảm rủi ro hỏng; bảo trì phản ứng (reactive) xử lý sau khi hỏng hoặc mất chức năng. Ví dụ tra mỡ đúng lịch là phòng ngừa; máy ngừng do vòng bi hư thì tạo yêu cầu sửa chữa. Bảo trì phòng ngừa cũng có thể cần dừng máy theo lịch.",
+      "tip": "Làm trước để phòng, làm sau để khôi phục.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f24",
+      "topic": "MMTB · Lệnh",
+      "question": "Lệnh bảo trì hoặc sửa chữa là gì?",
+      "answer": "Work order xác định thiết bị, công việc cần thực hiện, người phụ trách, thời gian, vật tư và chi phí dự kiến; sau thực hiện còn lưu kết quả, thời gian, công sức và vật tư thực dùng. Lệnh khác báo sự cố vì một báo cáo hiện tượng chưa chắc đã là công việc được lập kế hoạch hoặc duyệt.",
+      "tip": "Báo hư → giao việc → làm → kiểm tra.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f25",
+      "topic": "MMTB · Vận hành",
+      "question": "Nhật ký vận hành theo ca ghi gì?",
+      "answer": "Ghi thiết bị, ca, người vận hành, thời điểm bắt đầu/kết thúc, số giờ chạy hoặc chỉ số bộ đếm và trạng thái tương ứng; ghi riêng thời gian dừng và nguyên nhân nếu cần. Ca 8 giờ có 1 giờ dừng không nghĩa máy đã chạy đủ 8 giờ; cần biết các khoảng không vận hành khác và quy ước thời gian.",
+      "tip": "Thời lượng ca không đồng nhất với thời gian máy chạy.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f26",
+      "topic": "MMTB · Sửa chữa",
+      "question": "Quy trình sửa chữa từ phát hiện sự cố đến bàn giao gồm gì?",
+      "answer": "Ghi nhận hiện tượng, mã máy, thời điểm dừng; đánh giá mức độ ưu tiên và tạo lệnh. Kỹ thuật viên chẩn đoán, sửa và kiểm tra theo quy trình an toàn; xác nhận máy đạt yêu cầu và bàn giao sản xuất. Lưu nguyên nhân, việc đã làm, phụ tùng, giờ công và sự cố tái phát nếu có.",
+      "tip": "Phát hiện → lệnh → sửa → thử → bàn giao.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f27",
+      "topic": "MMTB · Phụ tùng",
+      "question": "Tại sao xuất vật tư sửa máy cần liên kết lệnh và mã máy?",
+      "answer": "Liên kết giúp biết phụ tùng cụ thể đã sử dụng cho máy nào, lệnh nào, theo số lượng và giá trị; kho vẫn phải ghi xuất và phần không dùng cần quy trình hoàn trả nếu có. Dữ liệu đó giúp theo dõi tồn và chi phí sửa chữa lịch sử, không mặc định mọi vật tư dự kiến đã tiêu hao.",
+      "tip": "Dự trù không đồng nghĩa đã xuất, đã xuất không đồng nghĩa đã dùng.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f28",
+      "topic": "MMTB · Chỉ số",
+      "question": "Downtime, MTTR và MTBF khác nhau thế nào?",
+      "answer": "Downtime là thời gian máy không sẵn sàng vì lý do đang đo, cần phân biệt dừng có kế hoạch, hỏng và chờ. Ví dụ máy có 240 giờ vận hành thực tế và 3 lần hỏng, MTBF mô phỏng bằng 240/3 = 80 giờ. Nếu chọn MTTR là thời gian từ lúc báo hỏng/dừng đến lúc khôi phục, ba lần 30, 60, 90 phút thì MTTR = 60 phút; cần thống nhất phạm vi, kỳ đo và cách tính giữa các thiết bị.",
+      "tip": "MTBF dài và MTTR ngắn thường tốt hơn, khi so cùng phạm vi và điều kiện.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f29",
+      "topic": "MMTB · Chi phí",
+      "question": "Chi phí sửa chữa máy gồm gì? Có phải mọi sửa chữa đều tăng nguyên giá?",
+      "answer": "Theo dõi vật tư thực dùng, giờ công nội bộ theo quy ước, dịch vụ ngoài và chi phí trực tiếp liên quan; so dự kiến và thực tế. Sửa chữa duy trì thông thường khác nâng cấp đủ điều kiện ghi nhận tài sản; không mặc định hạch toán tăng nguyên giá khi chi nhiều. Chế độ kế toán áp dụng, hồ sơ và bản chất khoản chi quyết định.",
+      "tip": "Sửa để hoạt động như cũ khác nâng cấp tạo lợi ích bổ sung.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "f30",
+      "topic": "MMTB · Bàn giao",
+      "question": "Kết thúc lệnh, nghiệm thu và bàn giao máy cần kiểm tra gì?",
+      "answer": "Kiểm tra việc thực hiện đối chiếu phạm vi lệnh, kết quả kiểm tra vận hành và người chịu trách nhiệm xác nhận. Ghi thời điểm khôi phục, trạng thái máy, giờ công hoặc phụ tùng, việc chưa hoàn thành và điều kiện bàn giao; nếu chưa đạt thì không đóng như đã hoàn tất.",
+      "tip": "Đánh dấu xong không bằng thực tế máy đã sẵn sàng.",
+      "moduleId": "mmtb"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d16",
+      "group": "MMTB · Danh mục và kế hoạch",
+      "name": "Hồ sơ máy móc thiết bị",
+      "purpose": "Quản lý một máy cụ thể theo mã duy nhất, loại máy, vị trí, số serial, đơn vị phụ trách, trạng thái, thông số và lịch sử bảo trì.",
+      "owner": "Quản lý thiết bị/kỹ thuật khai báo; vận hành xác nhận vị trí và thông tin thực tế; kế toán có thể đối chiếu mã tài sản cố định liên quan.",
+      "links": "Danh mục nhóm máy → Hồ sơ máy → Kế hoạch bảo dưỡng, nhật ký, sự cố và lệnh bảo trì.",
+      "impact": "Đây là dữ liệu gốc phục vụ quản lý kỹ thuật. Có thể liên kết tài sản cố định, nhưng mã máy và mã TSCĐ không mặc nhiên là một; khai báo máy không tự làm tăng nguyên giá hay phát sinh khấu hao.",
+      "example": "PRESS01, máy ép tại Line A, serial P023. Khi chuyển sang Line B cần ghi nhận vị trí theo quy trình, giữ lịch sử. Kiểm tra tránh tạo 2 hồ sơ cùng máy chỉ vì đổi vị trí.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d17",
+      "group": "MMTB · Danh mục và kế hoạch",
+      "name": "Kế hoạch bảo dưỡng",
+      "purpose": "Định trước việc cần làm, chu kỳ theo ngày/giờ vận hành hoặc điều kiện áp dụng, người phụ trách, công việc chuẩn và ngày đến hạn.",
+      "owner": "Người lập kế hoạch phối hợp vận hành/kỹ thuật; quản lý phê duyệt và theo dõi tiến độ.",
+      "links": "Hồ sơ máy → Chu kỳ, checklist, nguồn chỉ số → Lịch đến hạn → Lệnh bảo dưỡng → Xác nhận đã làm và cập nhật kỳ sau.",
+      "impact": "Kế hoạch giúp chuẩn bị nhân lực, vật tư và giảm rủi ro dừng máy; không tự ghi chi phí hay công nợ khi mới lập lịch.",
+      "example": "PRESS01 bảo dưỡng mỗi 30 ngày theo lịch, hoặc dùng ngưỡng 500 giờ nếu doanh nghiệp chọn quy tắc chỉ số. Cần biết lần bảo dưỡng gần nhất và điều kiện kích hoạt; tránh sinh hai lệnh cho cùng kỳ.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d18",
+      "group": "MMTB · Sự cố và lệnh sửa",
+      "name": "Phiếu báo hỏng / yêu cầu sửa chữa",
+      "purpose": "Ghi nhận sự cố hoặc bất thường: máy nào, lúc nào, triệu chứng, ảnh hưởng, độ ưu tiên và yêu cầu được kiểm tra.",
+      "owner": "Vận hành phát hiện và báo; người phụ trách bảo trì sàng lọc, phân loại; kỹ thuật xác minh.",
+      "links": "Hồ sơ máy → Phiếu báo hỏng → Xác minh → Lệnh sửa chữa nếu cần → Nghiệm thu, lưu lịch sử.",
+      "impact": "Đây là thông tin khởi đầu phục vụ điều phối; báo hỏng chưa mặc nhiên xuất vật tư, phát sinh công nợ hay ghi chi phí.",
+      "example": "09:10 PRESS01 dừng vì rung bất thường. Ghi triệu chứng, thời điểm dừng và ảnh hưởng; kỹ thuật xác nhận có cần thay ổ bi. Không kết luận nguyên nhân chỉ từ mô tả ban đầu.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d19",
+      "group": "MMTB · Sự cố và lệnh sửa",
+      "name": "Lệnh bảo trì / sửa chữa",
+      "purpose": "Chốt phạm vi một công việc, máy liên quan, người được giao, bước thực hiện, vật tư và nhân lực dự kiến, hạn hoàn thành, tiến độ.",
+      "owner": "Người lập kế hoạch/phụ trách bảo trì tạo và giao lệnh, kỹ thuật thực hiện; kho kiểm tra phụ tùng.",
+      "links": "Kế hoạch định kỳ hoặc phiếu báo hỏng → Lệnh bảo trì → Xuất/trả vật tư, ghi thực tế → Nghiệm thu → Đối chiếu chi phí.",
+      "impact": "Lệnh là đối tượng tập hợp và điều hành. Chỉ tạo lệnh hoặc dự trù vật tư chưa có nghĩa đã tiêu hao vật tư, chi tiền hay phát sinh toàn bộ chi phí dự kiến.",
+      "example": "WO-17 dành cho PRESS01, thay ổ bi; dự kiến cấp 2 vòng bi và 90 phút. Thực tế dùng bao nhiêu và thời gian bao lâu phải được xác nhận riêng. Rủi ro: vật tư gắn nhầm máy/lệnh.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d20",
+      "group": "MMTB · Thực hiện và nghiệm thu",
+      "name": "Phiếu xuất vật tư sửa chữa",
+      "purpose": "Xác nhận phụ tùng thực tế cấp khỏi kho, số lượng, vị trí kho, người nhận, máy và lệnh bảo trì sử dụng.",
+      "owner": "Kỹ thuật đề nghị; quản lý duyệt theo phân quyền; thủ kho xuất thực tế; kế toán kho kiểm tra giá và đối tượng tập hợp.",
+      "links": "Lệnh bảo trì → Dự trù/cấp phát → Phiếu xuất phụ tùng → Tiêu hao thực tế hoặc nhập lại phần chưa dùng.",
+      "impact": "Giảm số lượng kho tại bước xuất được ghi nhận. Giá trị xuất và đối tượng tập hợp chi phí phụ thuộc giá xuất, mục đích sử dụng và cấu hình; không tính cùng khoản ở nhiều chứng từ.",
+      "example": "Xuất 2 vòng bi theo WO-17, giá giả định 300.000đ/chiếc, tổng 600.000đ. Đối chiếu tồn đúng mã/kho/lô; không ghi nhận xuất từ số dự trù nếu chưa cấp thực tế.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d21",
+      "group": "MMTB · Thực hiện và nghiệm thu",
+      "name": "Phiếu nhập lại vật tư thừa",
+      "purpose": "Trả về kho phụ tùng đã cấp nhưng chưa dùng, còn đủ điều kiện nhập lại; theo dõi liên kết phiếu xuất và lệnh.",
+      "owner": "Kỹ thuật giao vật tư; thủ kho kiểm nhận; kế toán kho đối chiếu phiếu xuất gốc và giá trị.",
+      "links": "Phiếu xuất vật tư → Sửa chữa → Xác nhận phần còn thừa → Nhập lại → Đối chiếu tiêu hao ròng và chi phí lệnh.",
+      "impact": "Tăng tồn phần được nhận lại, điều chỉnh tiêu hao và giá trị đã ghi phù hợp với chứng từ gốc. Hàng hỏng/phế liệu xử lý theo tình trạng thực tế, không mặc nhiên nhập như hàng tốt.",
+      "example": "WO-17 đã xuất 2 vòng bi × 300.000đ, dùng 1 chiếc và trả 1 chiếc đủ điều kiện. Tiêu hao ròng 1 chiếc, 300.000đ giả định. Rủi ro: nhập trả trùng hoặc hoàn sai giá, sai lệnh.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d22",
+      "group": "MMTB · Thực hiện và nghiệm thu",
+      "name": "Nhật ký vận hành và dừng máy",
+      "purpose": "Thu thập thời điểm hoạt động/ngừng máy, thời điểm khôi phục, số giờ chạy, số đọc bộ đếm, nguyên nhân và loại dừng.",
+      "owner": "Vận hành/trưởng ca ghi thời điểm; kỹ thuật xác nhận nguyên nhân và trạng thái; quản lý sản xuất đối chiếu.",
+      "links": "Hồ sơ máy, phiếu sự cố và lệnh sửa → Nhật ký/đo đếm → Kế hoạch tiếp theo, báo cáo downtime và lịch sử máy.",
+      "impact": "Cập nhật dữ liệu kỹ thuật để tính thời lượng dừng và theo dõi chu kỳ; chưa mặc nhiên làm phát sinh tiền. Phải phân biệt giờ công sửa với thời gian máy không hoạt động.",
+      "example": "PRESS01 dừng 09:10; kỹ thuật tiếp nhận 09:20, sửa xong 09:45, máy chạy lại 09:55. Thời gian dừng = 45 phút; không lấy giờ đóng phiếu/lệnh thay giờ khôi phục, không tính trùng các khoảng dừng chồng nhau.",
+      "moduleId": "mmtb"
+    },
+    {
+      "id": "d23",
+      "group": "MMTB · Thực hiện và nghiệm thu",
+      "name": "Biên bản nghiệm thu / hoàn thành bảo trì",
+      "purpose": "Xác nhận công việc thực tế, phụ tùng dùng, giờ công, kết quả thử máy, nguyên nhân và điều kiện đưa máy trở lại vận hành.",
+      "owner": "Kỹ thuật ghi việc làm thực tế; vận hành/đại diện có thẩm quyền kiểm tra và bàn giao; kế toán kiểm tra chi phí theo lệnh.",
+      "links": "Lệnh + chứng từ vật tư + nhật ký → Chạy thử và nghiệm thu → Cập nhật trạng thái, lịch sử → Đối chiếu, tập hợp và đóng chi phí.",
+      "impact": "Cập nhật kết quả kỹ thuật. Hoàn thành sửa chữa không đồng nghĩa đã quyết toán hết chi phí. Bảo dưỡng thường xuyên và thay thế/nâng cấp phải đánh giá theo bản chất, chính sách và tiêu chuẩn ghi nhận áp dụng, không mặc nhiên vốn hóa.",
+      "example": "WO-17 sửa xong 09:45, chạy thử đạt 09:55. Phụ tùng thực dùng 300.000đ + nhân công thực tế giả định 250.000đ = 550.000đ trước khoản khác. Kiểm tra phí dịch vụ chưa về và tránh tạo thêm chi phí khi chỉ đóng lệnh.",
+      "moduleId": "mmtb"
+    }
+  ],
+  "modules": [
+    {
+      "id": "acc",
+      "title": "ACC",
+      "description": "Kế toán ERP: tiền, công nợ, tồn kho, doanh thu, chứng từ và tình huống triển khai.",
+      "icon": "ledger",
+      "theme": "navy"
+    },
+    {
+      "id": "mmtb",
+      "title": "MMTB",
+      "description": "Quản lý máy móc thiết bị: danh mục, bảo trì, sự cố, lệnh công việc, phụ tùng và chi phí.",
+      "icon": "machine",
+      "theme": "teal"
+    }
+  ]
+}

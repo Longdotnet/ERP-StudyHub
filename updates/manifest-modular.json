@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": 4,
-  "size": 37840,
-  "sha256": "5307247c7a9f7e1567fc24798955b3eff92a3b52f92c652f7fd95c0b2a11a590",
-  "bundleUrl": "bundle-v4.json"
+  "version": 6,
+  "size": 380384,
+  "sha256": "8c499a82a8a739f052e263c6f0b4de5df16075b40fc452df8e339dbc09b1536e",
+  "bundleUrl": "bundle-v6.json"
 }
